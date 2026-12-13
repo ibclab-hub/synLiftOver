@@ -157,6 +157,31 @@ perl ../../scripts/csTobed.pl Conserved.Segments hg38 hs1 > Conserved.Segments.b
 
 Use the resulting paired synteny file in Step 1. Precomputed example files are also available. Other synteny sources can be used after converting them to the paired forward-coordinate format above.
 
+### UCSC netSyntenic workflow
+
+`scripts/net2synteny.py` converts a UCSC net into paired synteny intervals.
+
+From the repository root:
+
+```bash
+# Download a syntenic net if available
+curl -fLO https://hgdownload.soe.ucsc.edu/goldenPath/hg38/vsMm39/hg38.mm39.syn.net.gz
+gunzip hg38.mm39.syn.net.gz
+
+# Alternatively, generate a syntenic net from a regular net
+# netSyntenic hg38.mm39.net stdout | netFilter -syn stdin > hg38.mm39.syn.net
+
+# Convert the syntenic net to paired synteny intervals
+python3 scripts/net2synteny.py hg38.mm39.syn.net \
+    --types top,syn,inv --minus-coords forward \
+    > synteny.bed
+```
+
+The resulting `synteny.bed` can be used directly in Step 1.
+The first nine columns follow the paired synteny interval format
+described above, with two additional informational columns
+(net type and chain ID). Use `--min-size <bp>` to exclude short blocks.
+
 ## Example data
 
 Download the representative chromosome-level data from Figshare:
