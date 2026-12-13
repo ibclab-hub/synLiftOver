@@ -24,7 +24,7 @@ This creates `src/step2/synLiftOver.out`. Recompile on your machine before runni
 
 - `src/step1/`: synteny-guided AXT preprocessing
 - `src/step2/`: coordinate projection
-- `scripts/`: existing MakeBlocks executable and Conserved.Segments conversion script
+- `scripts/`: MakeBlocks executable and synteny conversion scripts (`csTobed.pl` and `net2synteny.py`)
 - `example/`: example commands, configuration, and input layout
 
 ## Inputs
