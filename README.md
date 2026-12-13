@@ -112,6 +112,18 @@ perl ../src/step2/synLiftOver.pl \
     0.95 out 0 0 > lift.out 2> lift.log
 ```
 
+Alternatively, to run Raw mode without synteny-guided preprocessing,
+skip Step 1 and use the original AXT alignments directly:
+
+```bash
+perl ../src/step2/synLiftOver.pl \
+    ./input.bed ./fa/hs1.fa.size ./outdir_raw ./AXT/ \
+    0.95 out 0 0 > lift_raw.out 2> lift_raw.log
+```
+
+Synteny blocks are not required for Raw mode.
+
+
 | Position | Argument |
 |---|---|
 | 1 | Source BED |
